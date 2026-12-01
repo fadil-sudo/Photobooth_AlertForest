@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#163322"><title>Fotomu — AlertForest Photobooth</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--dk:#163322;--amber:#F5B21B;--lg:#9BD45A}*{box-sizing:border-box}
+body{margin:0;min-height:100vh;background:var(--dk);color:#fff;font-family:'Plus Jakarta Sans',system-ui,sans-serif;-webkit-font-smoothing:antialiased;
+ background-image:radial-gradient(circle at 50% 0,#2E6B3F 0,#163322 55%)}
+.wrap{max-width:520px;margin:0 auto;padding:18px 18px calc(28px + env(safe-area-inset-bottom));display:flex;flex-direction:column;gap:18px}
+.brand{display:flex;align-items:center;justify-content:center;gap:10px}.brand img{width:38px;height:34px;object-fit:contain}
+.brand b{font-family:'Baloo 2',sans-serif;font-weight:800;font-size:24px;letter-spacing:.5px}.brand i{font-style:normal;color:var(--lg)}
+.hero{position:relative;text-align:center;padding-top:4px}
+.hero h1{margin:0;font-family:'Baloo 2',sans-serif;font-weight:800;font-size:34px;line-height:1.02}.hero h1 em{font-style:normal;color:var(--lg)}
+.hero p{margin:6px 0 0;color:#C9D8CE;font-size:15px}
+.card{position:relative;background:#fff;border-radius:22px;padding:10px;box-shadow:0 24px 50px rgba(0,0,0,.4);transform:rotate(-1deg)}
+.card .ph{position:relative;border-radius:14px;overflow:hidden;background:#EEF2E2;min-height:220px;display:flex;align-items:center;justify-content:center}
+.card img{display:block;width:100%;height:auto;max-height:70vh;object-fit:contain;animation:in .6s ease}@keyframes in{from{opacity:0;transform:scale(.97)}}
+.load{display:flex;flex-direction:column;align-items:center;gap:12px;color:#3A5444;font-weight:700;padding:50px 20px;text-align:center}
+.spin{width:44px;height:44px;border:5px solid #D5E3BF;border-top-color:var(--amber);border-radius:50%;animation:s 1s linear infinite}@keyframes s{to{transform:rotate(360deg)}}
+.tape{position:absolute;left:50%;top:-12px;width:110px;height:26px;margin-left:-55px;background:rgba(245,178,27,.8);transform:rotate(-3deg)}
+.card img.mascot{position:absolute;right:-6px;bottom:-26px;width:auto;height:120px;max-height:none;animation:none;filter:drop-shadow(0 8px 10px rgba(0,0,0,.35));transform:rotate(3deg)}
+.btns{display:flex;flex-direction:column;gap:10px;margin-top:6px}
+.btn{display:flex;align-items:center;justify-content:center;gap:10px;border-radius:99px;padding:16px 24px;font:800 20px 'Baloo 2',sans-serif;text-decoration:none;border:0;cursor:pointer;width:100%}
+.btn.main{background:var(--amber);color:var(--dk);box-shadow:0 10px 24px rgba(245,178,27,.25)}.btn.alt{background:rgba(255,255,255,.1);color:#fff;border:1.5px solid rgba(255,255,255,.28)}
+.btn svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
+.hint{font-size:13px;color:#9FB8A8;text-align:center;margin:0}
+.tips{background:rgba(255,255,255,.07);border-radius:20px;padding:16px 16px 6px}.tips h2{margin:0 0 10px;font:800 20px 'Baloo 2',sans-serif}
+.tips li{list-style:none;display:flex;gap:12px;align-items:flex-start;padding:0 0 12px;font-size:14.5px;line-height:1.45;font-weight:600}
+.tips li i{font-style:normal;flex:none;width:34px;height:34px;border-radius:10px;background:var(--amber);display:flex;align-items:center;justify-content:center;font-size:16px}
+.tips ul{margin:0;padding:0}
+.foot{display:flex;flex-direction:column;align-items:center;gap:8px;padding-top:4px}.foot .lg{background:#fff;border-radius:10px;padding:6px 12px;display:inline-flex}.foot .lg img{height:30px;display:block}
+.foot span{font-size:12.5px;color:#9FB8A8;text-align:center}.hidden{display:none!important}
+.err{color:#9B2A1E}
+</style></head>
+<body><div class="wrap">
+  <div class="brand"><img src="assets/logo.png" alt=""><b>ALERT<i>FOREST</i></b></div>
+  <div class="hero"><h1 id="h">Fotomu lagi <em>disiapkan…</em></h1><p id="sub">Tunggu sebentar ya, hampir selesai!</p></div>
+  <div class="card"><span class="tape"></span><div class="ph" id="ph"><div class="load"><div class="spin"></div><span id="lt">Mengambil fotomu…</span></div></div>
+    <img class="mascot" id="mas" src="assets/mascot/pose.png" alt="Alfo"></div>
+  <div class="btns hidden" id="btns">
+    <a class="btn main" id="dl" href="#" download><svg viewBox="0 0 24 24"><path d="M12 3v12M7 11l5 5 5-5M5 21h14"/></svg>Simpan Foto</a>
+    <button class="btn alt hidden" id="share"><svg viewBox="0 0 24 24"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="M8.6 13.5l6.8 4M15.4 6.5l-6.8 4"/></svg>Bagikan</button>
+    <p class="hint">Kalau tombol tidak menyimpan, tahan lama fotonya lalu pilih <b>Simpan ke Foto</b>.</p></div>
+  <div class="tips"><h2>Yuk jadi Penjaga Hutan!</h2><ul>
+    <li><i>🚫</i>Tidak membuka lahan dengan cara membakar</li>
+    <li><i>🔥</i>Padamkan api unggun dan puntung rokok sampai tuntas</li>
+    <li><i>📞</i>Segera laporkan titik api ke petugas setempat</li></ul></div>
+  <div class="foot"><span class="lg"><img src="assets/innofest.png" alt="InnoFest 2026"></span><span>Know the Risk. Prepare Early. · #JagaHutanBareng</span></div>
+</div>
+<script src="config.js"></script>
+<script>
+const C = window.ALERTFOREST, $ = s => document.querySelector(s);
+const id = (new URLSearchParams(location.search).get('id') || '').replace(/[^\w-]/g, '');
+const url = `${C.SUPABASE_URL}/storage/v1/object/public/${C.BUCKET}/${id}.jpg`, name = `AlertForest-${id}.jpg`;
+let tries = 0, delay = 700;
+function ready(img) {
+  $('#ph').innerHTML = ''; $('#ph').appendChild(img); $('#h').innerHTML = 'Fotomu <em>sudah siap!</em>';
+  $('#sub').textContent = 'Simpan dan bagikan ke teman-temanmu.'; $('#mas').classList.add('hidden');
+  $('#dl').href = `${url}?download=${encodeURIComponent(name)}`; $('#btns').classList.remove('hidden');
+  if (navigator.canShare) $('#share').classList.remove('hidden'); }
+$('#share').onclick = async () => { try { const b = await (await fetch(url)).blob(), f = new File([b], name, { type: 'image/jpeg' });
+  if (navigator.canShare({ files: [f] })) await navigator.share({ files: [f], title: 'Foto AlertForest — InnoFest 2026', text: 'Aku siap jaga hutan! #JagaHutanBareng' });
+  else await navigator.share({ url: location.href, title: 'Foto AlertForest' }); } catch (e) {} };
+function fail(msg) { $('#ph').innerHTML = `<div class="load err"><span>${msg}</span></div>`; $('#h').innerHTML = 'Fotomu <em>belum ketemu</em>'; $('#sub').textContent = ''; $('#mas').src = 'assets/mascot/error.png'; }
+(function poll() {
+  if (!id || !C.SUPABASE_URL) return fail('Link foto tidak valid. Coba scan ulang QR-nya.');
+  const i = new Image(); i.alt = 'Foto AlertForest'; i.onload = () => ready(i);
+  i.onerror = () => { if (++tries > 45) return fail('Foto belum ditemukan. Coba scan ulang QR-nya atau tanya petugas booth.');
+    if (tries > 3) $('#lt').textContent = 'Masih mengunggah… sebentar lagi'; delay = Math.min(delay * 1.15, 2500); setTimeout(poll, delay); };
+  i.src = `${url}?t=${Date.now()}`; })();
+</script></body></html>
