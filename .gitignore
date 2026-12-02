@@ -8,7 +8,6 @@ node_modules/
 *.pem
 *.key
 service-account*.json
-config.json
 
 # file sistem dan sampah
 .DS_Store
