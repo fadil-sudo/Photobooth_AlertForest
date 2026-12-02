@@ -48,8 +48,8 @@ $('#btn-use').onclick = () => go('camera');
 
 /* ---------- balik kamera (jika kamera/driver sudah memirror sendiri) ---------- */
 S.flip = (() => { try { const v = localStorage.getItem('af_flip'); if (v !== null) return v === '1'; } catch (e) {} return !!CFG.FLIP_CAMERA; })();
-function applyFlip() { $('#video').classList.toggle('flip', S.flip); $('#btn-flip').classList.toggle('on', S.flip);
-  $('#badge-mirror').textContent = S.flip ? '⇋ Kamera dibalik kiri-kanan' : '✓ Tanpa mirror — hasil sama seperti yang kamu lihat'; }
+function applyFlip() { $('#video').style.setProperty('--sx', S.flip ? -1 : 1); $('#btn-flip').classList.toggle('on', S.flip);
+  $('#btn-flip').textContent = S.flip ? '⇋ Dibalik — klik untuk normal' : '⇋ Balik kamera'; }
 function toggleFlip() { if (S.busy) return; S.flip = !S.flip; try { localStorage.setItem('af_flip', S.flip ? '1' : '0'); } catch (e) {} applyFlip(); }
 $('#btn-flip').onclick = toggleFlip; applyFlip();
 addEventListener('keydown', e => { if ((e.key === 'm' || e.key === 'M') && $('#s-camera').classList.contains('active')) toggleFlip(); });
@@ -63,14 +63,31 @@ async function startCam() {
   if (!v.videoWidth) await new Promise(r => v.addEventListener('loadedmetadata', r, { once: true }));
 }
 function stopCam() { if (S.stream) { S.stream.getTracks().forEach(t => t.stop()); S.stream = null; $('#video').srcObject = null; } }
-function sizeLive() { // kotak live mengikuti rasio lubang foto, jadi yang terlihat = yang tersimpan
-  const h = S.meta[S.frame].holes[0], r = h.w / h.h, maxW = 1100, maxH = 590;
-  let w = maxW, ht = w / r; if (ht > maxH) { ht = maxH; w = ht * r; } const l = $('#live'); l.style.width = w + 'px'; l.style.height = ht + 'px'; }
+const MINI = 0.22;
+function sizeLive() { // A/B/C: tampilan live = frame lengkap (video persis di lubang foto). D: lubang foto + mini strip
+  const m = S.meta[S.frame], l = $('#live'), v = $('#video'), ov = $('#live-ov'), strip = m.holes.length > 1, h0 = m.holes[0];
+  l.classList.toggle('framed', !strip); l.classList.toggle('holeonly', strip); ov.hidden = strip;
+  if (strip) { const r = h0.w / h0.h; let w = 1100, ht = w / r; if (ht > 590) { ht = 590; w = ht * r; }
+    l.style.width = w + 'px'; l.style.height = ht + 'px';
+    Object.assign(v.style, { left: '0', top: '0', width: '100%', height: '100%' }); v.style.setProperty('--rot', '0deg'); }
+  else { const k = Math.min(1150 / m.w, 600 / m.h), w = (h0.w + 8) * k, ht = (h0.h + 8) * k;   // sama persis dengan compose()
+    l.style.width = m.w * k + 'px'; l.style.height = m.h * k + 'px'; ov.src = S.overlays[S.frame].src;
+    Object.assign(v.style, { left: h0.cx * k - w / 2 + 'px', top: h0.cy * k - ht / 2 + 'px', width: w + 'px', height: ht + 'px' });
+    v.style.setProperty('--rot', h0.rot + 'deg'); }
+  // maskot & strip mini
+  const t = $('#thumbs'), mas = $('#cam-mascot'), bub = $('#cam-bubble'); t.innerHTML = ''; t.classList.toggle('on', strip);
+  Object.assign(mas.style, strip ? { left: '1200px', top: '600px', height: '270px' } : { left: '1170px', top: '350px', height: '340px' });
+  Object.assign(bub.style, strip ? { left: '1190px', top: '520px' } : { left: '1210px', top: '270px' });
+  if (strip) { m.holes.forEach((h, i) => { const s = document.createElement('div'); s.className = 'slot' + (i ? '' : ' cur');
+      Object.assign(s.style, { left: (h.cx - h.w / 2) * MINI + 'px', top: (h.cy - h.h / 2) * MINI + 'px', width: h.w * MINI + 'px', height: h.h * MINI + 'px' }); t.appendChild(s); });
+    const o = document.createElement('img'); o.className = 'ovl'; o.src = S.overlays[S.frame].src; t.appendChild(o); } }
+function miniShot(i, canvas) { const s = $('#thumbs').querySelectorAll('.slot'); if (!s[i]) return; const im = new Image(); im.src = canvas.toDataURL('image/jpeg', .6);
+  s[i].innerHTML = ''; s[i].appendChild(im); s.forEach((e, k) => e.classList.toggle('cur', k === i + 1)); }
 function setCamUi(mode) { // 'ready' | 'busy'
   $('#cam-bar').style.visibility = mode === 'ready' ? 'visible' : 'hidden';
   $('#cd').hidden = $('#cd-dim').hidden = mode !== 'count'; }
 async function enterCamera() {
-  const my = S.session; S.shots = []; $('#thumbs').innerHTML = ''; sizeLive(); setCamUi('ready');
+  const my = S.session; S.shots = []; sizeLive(); applyFlip(); setCamUi('ready');
   $('#cekrek').hidden = true; mascot('pose', 'Senyum lebar ya, siap-siap!');
   const n = S.meta[S.frame].holes.length; const sc = $('#shot-count'); sc.hidden = n < 2; sc.textContent = `Foto 1 dari ${n}`;
   try { await startCam(); } catch (e) { if (my === S.session) showError(e); return; }
@@ -101,14 +118,14 @@ async function runCountdown(my) {
   return my === S.session; }
 async function shoot() {
   if (S.busy || !S.stream) return; S.busy = true; const my = S.session, holes = S.meta[S.frame].holes.length;
-  S.shots = []; $('#thumbs').innerHTML = ''; clearTimers();
+  S.shots = []; sizeLive(); clearTimers();
   for (let i = 0; i < holes; i++) {
     $('#shot-count').textContent = `Foto ${i + 1} dari ${holes}`;
     if (!(await runCountdown(my))) return;
     const shot = snap(); S.shots.push(shot); beep(1200, .18, .1);
     setCamUi('flash'); const f = $('#flash'); f.classList.remove('go'); void f.offsetWidth; f.classList.add('go');
     $('#cekrek').hidden = false; mascot('cekrek', 'Cekrek! Kece banget!');
-    if (holes > 1) { const t = new Image(); t.src = shot.toDataURL('image/jpeg', .6); $('#thumbs').appendChild(t); }
+    if (holes > 1) miniShot(i, shot);
     await sleep(i < holes - 1 ? 1500 : 1100); if (my !== S.session) return; $('#cekrek').hidden = true; }
   const blob = await compose(); if (my !== S.session) return;
   S.blob = blob; $('#prev-img').src = URL.createObjectURL(blob); S.busy = false; go('preview'); }

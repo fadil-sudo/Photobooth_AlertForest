@@ -48,10 +48,9 @@
   <div class="hill dark-hill"></div>
   <div id="live-wrap"><div id="live">
     <video id="video" autoplay playsinline muted></video>
+    <img id="live-ov" alt="">
     <span class="corner tl"></span><span class="corner tr"></span><span class="corner bl"></span><span class="corner br"></span>
     <div class="badge-live"><i class="blink"></i>LIVE</div>
-    <div class="badge-nomirror" id="badge-mirror">✓ Tanpa mirror — hasil sama seperti yang kamu lihat</div>
-    <button class="flip" id="btn-flip" type="button" title="Balik kamera kiri-kanan (tombol M)">⇋ Balik kamera</button>
     <div class="shot-count" id="shot-count" hidden></div>
     <div class="cd-dim" id="cd-dim" hidden></div>
     <div class="cd" id="cd" hidden><span class="cd-label">BERSIAP!</span>
@@ -66,7 +65,8 @@
   <div class="cam-bar" id="cam-bar">
     <button class="btn-ghost-dark" data-go="pick">‹ Kembali</button>
     <div class="shutter-wrap"><button class="shutter ring" id="btn-shutter" aria-label="Ambil foto"><svg viewBox="0 0 24 24"><path d="M3 8a2 2 0 0 1 2-2h2l2-3h6l2 3h2a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><circle cx="12" cy="13" r="4"/></svg></button><span>Ambil Foto</span></div>
-    <span class="cam-hint" id="cam-hint">Posisikan diri di dalam garis kuning. Tekan <b>Spasi</b> juga bisa.</span>
+    <div class="cam-right"><span class="cam-hint" id="cam-hint">Posisikan diri di dalam bingkai. <b>Tanpa mirror</b>: hasil sama seperti yang kamu lihat. Spasi juga bisa untuk foto.</span>
+      <button class="flipbtn" id="btn-flip" type="button" title="Balik kamera kiri-kanan (tombol M)">⇋ Balik kamera</button></div>
   </div>
   <p class="look">Lihat ke kamera di atas layar laptop</p>
 </section>
