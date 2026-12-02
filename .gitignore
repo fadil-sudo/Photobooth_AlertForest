@@ -1,0 +1,17 @@
+# paket dan hasil instalasi
+node_modules/
+.vercel/
+
+# rahasia: jangan pernah di-commit
+.env
+.env.*
+*.pem
+*.key
+service-account*.json
+config.json
+
+# file sistem dan sampah
+.DS_Store
+Thumbs.db
+*.log
+*.zip
