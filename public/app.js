@@ -46,6 +46,14 @@ function pick(k) { S.frame = k; document.querySelectorAll('.card').forEach(c => 
   $('#frame-name').textContent = NAMES[k][1]; }
 $('#btn-use').onclick = () => go('camera');
 
+/* ---------- balik kamera (jika kamera/driver sudah memirror sendiri) ---------- */
+S.flip = (() => { try { const v = localStorage.getItem('af_flip'); if (v !== null) return v === '1'; } catch (e) {} return !!CFG.FLIP_CAMERA; })();
+function applyFlip() { $('#video').classList.toggle('flip', S.flip); $('#btn-flip').classList.toggle('on', S.flip);
+  $('#badge-mirror').textContent = S.flip ? '⇋ Kamera dibalik kiri-kanan' : '✓ Tanpa mirror — hasil sama seperti yang kamu lihat'; }
+function toggleFlip() { if (S.busy) return; S.flip = !S.flip; try { localStorage.setItem('af_flip', S.flip ? '1' : '0'); } catch (e) {} applyFlip(); }
+$('#btn-flip').onclick = toggleFlip; applyFlip();
+addEventListener('keydown', e => { if ((e.key === 'm' || e.key === 'M') && $('#s-camera').classList.contains('active')) toggleFlip(); });
+
 /* ---------- kamera ---------- */
 async function startCam() {
   if (S.stream) return;
@@ -80,7 +88,8 @@ $('#btn-err-retry').onclick = () => go('camera');
 
 /* ---------- ambil foto ---------- */
 function snap() { const v = $('#video'), c = document.createElement('canvas'); c.width = v.videoWidth; c.height = v.videoHeight;
-  c.getContext('2d').drawImage(v, 0, 0); return c; }   // tanpa mirror: digambar apa adanya
+  const x = c.getContext('2d'); if (S.flip) { x.translate(c.width, 0); x.scale(-1, 1); }   // normal: digambar apa adanya (tanpa mirror)
+  x.drawImage(v, 0, 0); return c; }
 async function runCountdown(my) {
   const N = CFG.COUNTDOWN_SECONDS, num = $('#cd-num'), arc = $('#cd-arc'), dots = $('#cd-dots');
   dots.innerHTML = '<i></i>'.repeat(N); setCamUi('count'); mascot('countdown', 'Tahan pose terbaikmu!');
@@ -154,5 +163,5 @@ if (CFG.AUTO_FULLSCREEN !== false) document.addEventListener('click', function o
 
 /* ---------- mulai ---------- */
 loadFrames().catch(e => { console.error(e); alert('Gagal memuat frame: ' + e.message); });
-window.__af = { S, go, pick };   // untuk pengujian
+window.__af = { S, go, pick, snap };   // untuk pengujian
 })();

@@ -108,3 +108,7 @@ button{font-family:inherit;cursor:pointer;border:0;color:inherit}
 #btn-fs{position:fixed;right:14px;bottom:14px;z-index:99;width:44px;height:44px;border-radius:12px;background:rgba(22,51,34,.78);color:#fff;display:flex;align-items:center;justify-content:center;opacity:.55;transition:.2s;backdrop-filter:blur(4px)}
 #btn-fs:hover{opacity:1}#btn-fs svg{width:22px;height:22px}#btn-fs .out{display:none}body.is-fs #btn-fs .in{display:none}body.is-fs #btn-fs .out{display:inline}
 body.is-fs{cursor:default}
+
+#video.flip{transform:scaleX(-1)}
+.flip{position:absolute;right:18px;bottom:14px;z-index:3;background:rgba(0,0,0,.5);color:#fff;border-radius:99px;padding:7px 14px;font-size:13px;font-weight:700;border:1.5px solid rgba(255,255,255,.35)}
+.flip:hover{background:rgba(0,0,0,.7)}.flip.on{background:var(--amber);color:var(--dk);border-color:var(--amber)}
